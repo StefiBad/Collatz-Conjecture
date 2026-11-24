@@ -20,7 +20,7 @@ int main(){
     cout << "Do you want to focus on multiplying n only by 2 (option 1) or reverse 3n + 1 when possible (option 2)? (Select 1 or 2): ";
     cin >> option;
     set<int> ignoredPositions;
-    long long int ignoredValue = 0;
+    set<long long int> ignoredValues;
     int encounterCount = 0;
     vector<int> pattern;
     bool usePattern = false;
@@ -36,8 +36,17 @@ int main(){
                 ignoredPositions.insert(pos);
             }
         }
-        cout << "Enter specific n value to skip (n-1)/3 for (0 for none): ";
-        cin >> ignoredValue;
+        int numValuesToSkip;
+        cout << "How many specific n values do you want to skip (n-1)/3 for? (0 for none): ";
+        cin >> numValuesToSkip;
+        if(numValuesToSkip > 0){
+            cout << "Enter the " << numValuesToSkip << " values (separated by spaces): ";
+            for(int i = 0; i < numValuesToSkip; i++){
+                long long int val;
+                cin >> val;
+                ignoredValues.insert(val);
+            }
+        }
         char usePatternChoice;
         cout << "Do you want to enable a custom binary pattern for valid encounters (n % 6 == 4)? (y/n): ";
         cin >> usePatternChoice;
@@ -75,7 +84,8 @@ int main(){
                     allowByPattern = (pattern[patternIndex] == 1);
                 }
                 bool isIgnoredPosition = (ignoredPositions.find(encounterCount) != ignoredPositions.end());
-                if(isIgnoredPosition || n == ignoredValue || !allowByPattern){
+                bool isIgnoredValue = (ignoredValues.find(n) != ignoredValues.end());
+                if(isIgnoredPosition || isIgnoredValue || !allowByPattern){
                     n *= 2;
                 }else{
                     n = (n - 1) / 3;
